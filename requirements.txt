@@ -4,4 +4,4 @@ numpy
 scikit-learn
 matplotlib
 pillow
-streamlit>=1.40
+streamlit>=1.45

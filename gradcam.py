@@ -18,11 +18,11 @@ def make_gradcam_heatmap(img_batch, model, last_conv_layer_name=LAST_CONV_LAYER)
     img_batch: float32 array of shape (1, H, W, 3), pixel values 0..255
     """
     grad_model = tf.keras.Model(
-        model.inputs,
+        model.input,
         [model.get_layer(last_conv_layer_name).output, model.output],
     )
     with tf.GradientTape() as tape:
-        conv_output, preds = grad_model(img_batch)
+        conv_output, preds = grad_model(tf.convert_to_tensor(img_batch, dtype=tf.float32))
         score = preds[:, 0]  # probability of "Pneumonia"
 
     grads = tape.gradient(score, conv_output)            # (1, h, w, channels)
